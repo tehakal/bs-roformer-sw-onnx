@@ -35,7 +35,7 @@ from bsroformer_sw_onnx import Splitter
 
 splitter = Splitter(repo_id="koidn/bs-roformer-sw-onnx")  # downloads 709 MB
 mix, sr = sf.read("song.wav", dtype="float32", always_2d=True)  # 44.1 kHz stereo
-stems = splitter.separate(mix, sr=sr)   # {bass, drums, other, vocals, guitar, piano}
+stems = splitter.separate(mix, sr=sr)  # {bass, drums, other, vocals, guitar, piano}
 sf.write("vocals.wav", stems["vocals"], sr)
 ```
 
@@ -73,9 +73,6 @@ export/
                          (one builder per published artifact; build order and
                          guards in export/README.md)
 tests/           18 model-free tests pinning the ported STFT/OA/DC semantics
-docs/
-  verification.md  acceptance numbers (vs float reference and vs q8_0 CLI)
-  quantization.md  why 6-stem int8 failed; why vocals int8 passes
 examples/quickstart.py
 ```
 
