@@ -4,7 +4,6 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-docs/
 .venv/
 # large artifacts never belong in the code repo (they live on HF)
 *.onnx

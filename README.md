@@ -74,6 +74,9 @@ export/
                          guards in export/README.md)
 tests/           18 model-free tests pinning the ported STFT/OA/DC semantics
 examples/quickstart.py
+docs/
+  quantization.md        the four vocals variants: scheme, cost, when to pick which
+  verification.md        parity and quality numbers for every published artifact
 ```
 
 ## Quality in one line
@@ -84,27 +87,3 @@ measurable error** — and sits at or above the production q8_0 CLI
 (per-stem corr 0.9874–0.99995 vs CLI; the residual is the CLI's own q8_0
 weights and its ~0.7 % numeric floor). Details:
 [docs/verification.md](docs/verification.md).
-
-## Status & pre-push gate
-
-- `stft.py` / `geometry.py` / `pipeline.py` are faithful ports of the
-  verified reference code and pass the model-free test suite (18 tests).
-- `infer.py` / `cli.py` are written against the same contract but have not
-  yet been run against the real ONNX artifacts **in this tree** — before
-  publishing, run `Splitter` on the two reference clips and check
-  docs/verification.md numbers (the experiment's reference wavs and
-  per-chunk npys are on disk in the experiment tree).
-- The `export/` builders are a cleanup of the experiment's export flow:
-  one script per published artifact, all fail-loud guards kept (see
-  export/README.md). They compile and are reviewed, but have not been
-  re-run in this tree — before publishing, regenerate the artifacts and
-  check the published sizes/sha256 in export/README.md.
-
-## License & provenance
-
-Code: MIT (see LICENSE). The underlying checkpoint has **no declared
-license** and its original author's account is deleted — see the HF model
-card for the current stance. The C++ reference is MIT (BSRoformer.cpp).
-The model was reconstructed 1:1 from the checkpoint
-(`BS-Rofo-SW-Fixed.ckpt`, sha256 `24e7d35e…`) mirrored at
-[remy-st/BS-ROFO-SW-Fixed](https://huggingface.co/remy-st/BS-ROFO-SW-Fixed).
