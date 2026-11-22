@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bsroformer-sw-onnx"
+version = "0.1.0"
+description = "ONNX export + onnxruntime CPU inference for BS-RoFormer SW 6-stem separation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Thomas Kaltenleitner" }]
+keywords = ["source-separation", "onnx", "onnxruntime", "music", "audio"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "numpy>=1.24",
+    "onnxruntime>=1.17",
+    "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+# Regenerating the ONNX artifacts from the checkpoint (heavier deps).
+export = [
+    "torch>=2.1",
+    "onnx>=1.15",
+    "gguf>=0.9",
+    "PyYAML>=6",
+]
+dev = ["pytest>=8"]
+
+[project.scripts]
+bsroformer-split = "bsroformer_sw_onnx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

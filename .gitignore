@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+docs/
+.venv/
+# large artifacts never belong in the code repo (they live on HF)
+*.onnx
+*.onnx.data
+*.ckpt
+*.gguf
